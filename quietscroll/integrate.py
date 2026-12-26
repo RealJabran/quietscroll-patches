@@ -40,3 +40,14 @@ if (folder/'Desk.java').exists():
         quiet.setOrder(-999);
         quiet.setTileColor(CategoryTiles.GREEN);
         screen.addPreference(quiet);''')
+home=java/'settings/preference/SettingsHomePage.java'
+edit(home,'ProblemReport.Facts facts = ProblemReport.collect(activity, fragment.pages.switchesOnInEnglish(activity));\n        openInBrowser(activity, ProblemReport.url(facts));','openInBrowser(activity, "https://github.com/RealJabran/quietscroll-patches/issues/new/choose");')
+edit(home,'openWebPage(fragment.getActivity(), SUPPORT_URL);','openWebPage(fragment.getActivity(), "https://github.com/RealJabran/quietscroll-patches");')
+edit(home,'fragment.getActivity(), "Support",','fragment.getActivity(), "QuietScroll project",')
+header=java/'settings/preference/SettingsHeader.java'
+edit(header,'icon.setImageDrawable(icon(context, colors, Utils.getBuildMetadata()));','''android.graphics.drawable.GradientDrawable mark = new android.graphics.drawable.GradientDrawable();
+        mark.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        mark.setColor(0xff103c40);
+        mark.setStroke(Math.round(4*density),0xffb6e9c3);
+        icon.setImageDrawable(mark);
+        icon.setRotation(-15);''')

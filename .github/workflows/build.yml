@@ -9,7 +9,7 @@ permissions:
   packages: read
 concurrency:
   group: quietscroll-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest

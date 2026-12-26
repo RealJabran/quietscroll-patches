@@ -57,9 +57,11 @@ public final class Quiet {
         return out;
     }
     static boolean paused(){return BaseSettings.PAUSED.savedValue()||BaseSettings.SAFE_MODE.savedValue();}
+    static synchronized void resetTime(){seconds=0;prevTick=0;}
     static long day(){return System.currentTimeMillis()/86400000L;}
     static void count(SharedPreferences p,String what,int add){
         if(!p.getBoolean("recap",false)||add==0)return;
+        if(!p.contains("stats/"+day()+"/"+what)){SharedPreferences.Editor ed=p.edit();for(String old:p.getAll().keySet())if(old.startsWith("stats/")){try{if(Long.parseLong(old.split("/")[1])<day()-6)ed.remove(old);}catch(RuntimeException ignored){}}ed.apply();}
         String k="stats/"+day()+"/"+what;
         p.edit().putInt(k,p.getInt(k,0)+add).apply();
     }
