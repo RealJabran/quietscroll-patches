@@ -6,12 +6,17 @@ base=Path('engine')
 catalog=base/'patches-list.json'
 items=json.loads(catalog.read_text())['patches']
 names={x['name'] for x in items}
+# QuietScroll owns one additional patch that spans both supported packages.
 expected=set(json.loads(Path('quietscroll/catalog.json').read_text()))
+expected.add("QuietScroll country preferences")
 print('Expected',len(expected),'present',len(names),'missing',sorted(expected-names),'unexpected', sorted(names-expected))
 assert names==expected and len(items)==len(expected)
 for x in items:
     assert '48.3.3' in x['compatiblePackages']['com.zhiliaoapp.musically'], x['name']
     assert all(dep in names or dep in ('Patch','BytecodePatch','ResourcePatch','RawResourcePatch') for dep in x['dependencies']),x['name']
+lite=[x["name"] for x in items if "47.8.2" in (x["compatiblePackages"].get("com.zhiliaoapp.musically.go") or [])]
+assert "QuietScroll country preferences" in lite and "Feed filter" in lite and "Settings" in lite
+print("Lite catalog",len(lite),sorted(lite))
 bundle,=(base/'patches/build/release').glob('*.mpp')
 with zipfile.ZipFile(bundle) as z:
     assert not z.testzip()

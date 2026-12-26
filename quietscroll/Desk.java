@@ -20,14 +20,15 @@ public final class Desk {
     private final Activity a;
     private final SharedPreferences prefs;
     private final String prefix;
-    private Desk(Activity a, SharedPreferences p){this.a=a;this.prefs=p;this.prefix=Quiet.key(p);}
+    private final boolean editionOnly;
+    private Desk(Activity a, SharedPreferences p){this.a=a;editionOnly=p==null;this.prefs=p;this.prefix=editionOnly?"":Quiet.key(p);}
     public static void open(Activity a) {
         if(a==null||a.isFinishing())return;
         SharedPreferences p=Quiet.prefs(a);
-        if(p==null){Toast.makeText(a,"Open the feed first so QuietScroll can identify your local profile.",Toast.LENGTH_LONG).show();return;}
+        if(p==null){new Desk(a,null).countries();return;}
         new Desk(a,p).home();
     }
-    private boolean live(){return !a.isFinishing()&&!a.isDestroyed()&&Quiet.prefs(a)==prefs&&prefix.equals(Quiet.key(prefs));}
+    private boolean live(){return !a.isFinishing()&&!a.isDestroyed()&&(editionOnly||(Quiet.prefs(a)==prefs&&prefix.equals(Quiet.key(prefs))));}
     private boolean get(String k){return prefs.getBoolean(k,false);}
     private void toast(String s){Toast.makeText(a,s,Toast.LENGTH_LONG).show();}
     private void info(String t,String m){new AlertDialog.Builder(a).setTitle(t).setMessage(m).setPositiveButton("Done",null).show();}
@@ -64,8 +65,9 @@ public final class Desk {
         menu("QuietScroll Studio · "+prefs.getString("mode","Personal"),new String[]{
             "Switch profile","Smart filters and preview","Recently hidden · "+Quiet.skipped().size(),
             "Research notebook","Study loop","Weekly recap","Storage planner","Layout preview",
-            "Patch availability","Pause Studio and clear recent items","Reset this profile’s rules"},i->{
+            "Patch availability","Pause Studio and clear recent items","Reset this profile’s rules","Edition and post countries"},i->{
             switch(i){
+                case 11:countries();break;
                 case 0:menu("Local profile",Rules.PROFILES,n->{prefs.edit().putString("mode",Rules.PROFILES[n]).apply();open(a);});break;
                 case 1:filters();break;
                 case 2:review();break;
@@ -79,10 +81,41 @@ public final class Desk {
                 case 10:confirm("Clear this profile’s filters? Notes and recap stay on this device.",()->{
                     SharedPreferences.Editor ed=prefs.edit();
                     for(String k:prefs.getAll().keySet())if(k.startsWith(prefix+"until/"))ed.remove(k);
-                    ed.remove(prefix+"rules").remove(prefix+"variety").remove(prefix+"preview").apply();
+                    ed.remove(prefix+"rules").remove(prefix+"backup").remove(prefix+"variety").remove(prefix+"preview").apply();
                     Quiet.clear();filters();
                 });break;
             }
+        });
+    }
+    private void countries(){
+        String edition=Countries.edition(a);
+        if(Countries.bundled(a).isEmpty()){info(edition,"Include QuietScroll country preferences in Morphe to choose post countries.");return;}
+        String current=Countries.choice(a);
+        menu(edition+" · "+current,new String[]{"Worldwide · use base filters","United States","Pakistan","United Kingdom","United Arab Emirates","Saudi Arabia","Choose a country","Multiple countries","Restore bundle preference"},i->{
+            if(i<=5){saveCountries(new String[]{"WORLD","US","PK","GB","AE","SA"}[i]);return;}
+            if(i==8){saveCountries(Countries.bundled(a));return;}
+            if(i==6){
+                List<String> names=new ArrayList<>();
+                for(String c:Locale.getISOCountries()) names.add(new Locale("",c).getDisplayCountry()+" · "+c);
+                Collections.sort(names);
+                menu("Post country",names.toArray(new String[0]),j->{String n=names.get(j);saveCountries(n.substring(n.length()-2));});return;
+            }
+            form("Choose countries","Enter ISO codes separated by commas. This filter operates on post metadata only.",new String[]{"US,GB,PK"},new String[]{current.equals("WORLD")?"":current},"Review",v->{
+                Set<String> valid=new HashSet<>(Arrays.asList(Locale.getISOCountries()));
+                Set<String> result=new LinkedHashSet<>();
+                for(String c:v[0].toUpperCase(Locale.ROOT).split(",",-1)){
+                    if(!valid.contains(c.trim()))throw new IllegalArgumentException("Invalid country code.");
+                    result.add(c.trim());
+                }
+                if(result.size()>50)throw new IllegalArgumentException("Choose at most 50 countries.");
+                saveCountries(String.join(",",result));
+            });
+        });
+    }
+    private void saveCountries(String codes){
+        confirm("Use "+codes+" on this installation? Restart TikTok after saving. Posts with unknown country remain visible. Base country exclusions still apply. This cannot request new posts from another country or change account eligibility.",()->{
+            a.getSharedPreferences("quietscroll_market",0).edit().putString("country",codes).apply();
+            toast("Saved. Restart TikTok to apply.");
         });
     }
     private void filters(){
@@ -253,7 +286,7 @@ public final class Desk {
         String[] labels={"Feed filters","Overlay controls","Feed text","Double tap","Long press","Playback speed","Advanced saving","Subtitle tools"};
         boolean[] states={SettingsStatus.feedFilterEnabled,SettingsStatus.videoOverlaysEnabled,SettingsStatus.feedTextSizeEnabled,SettingsStatus.doubleTapEnabled,
             SettingsStatus.longPressEnabled,SettingsStatus.playbackSpeedEnabled,SettingsStatus.advancedDownloadsEnabled,SettingsStatus.subtitleToolsEnabled};
-        StringBuilder b=new StringBuilder("Target 48.3.3 · Studio 0.1.0\n");
+        StringBuilder b=new StringBuilder(Countries.edition(a)+" · Studio 0.1.0\n");
         for(int i=0;i<labels.length;i++)b.append("\n").append(labels[i]).append(states[i]?"  · included":"  · unavailable");
         b.append("\nPlayback clock  · ").append(Quiet.seenTick?"observed":"not observed");
         info("Patch availability",b+"\n\nInclusion alone does not verify runtime compatibility. Based on Hushfeed by SysAdminDoc and contributors.");

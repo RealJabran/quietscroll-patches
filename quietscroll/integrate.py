@@ -51,3 +51,9 @@ edit(header,'icon.setImageDrawable(icon(context, colors, Utils.getBuildMetadata(
         mark.setStroke(Math.round(4*density),0xffb6e9c3);
         icon.setImageDrawable(mark);
         icon.setRotation(-15);''')
+target=kt/'app/morphe/patches/tiktok/quietscroll'
+target.mkdir(exist_ok=True)
+shutil.copy(HERE/'CountryPatch.kt',target/'CountryPatch.kt')
+shutil.copy(HERE/'Countries.java',folder/'Countries.java')
+edit(java/'feedfilter/RegionFilter.java','only = countries(Settings.REGION_ONLY_FROM.get());',
+    'only = countries(app.morphe.extension.tiktok.quietscroll.Countries.selected(Settings.REGION_ONLY_FROM.get()));')
