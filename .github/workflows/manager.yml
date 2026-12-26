@@ -75,6 +75,6 @@ jobs:
             git push origin "HEAD:refs/heads/$branch"
           fi
           commit=$(git rev-parse HEAD)
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$commit" > "$RUNNER_TEMP/verify.mpp"
+          curl --fail --silent --show-error --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$commit/$file" --output "$RUNNER_TEMP/verify.mpp"
           echo "$digest  $RUNNER_TEMP/verify.mpp" | sha256sum --check -
           echo "Verified private bundle $commit/$file"
