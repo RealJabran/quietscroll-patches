@@ -1,37 +1,50 @@
 name: Build QuietScroll
-
 on:
   workflow_dispatch:
   push:
     branches: [dev, main]
-    paths-ignore:
-      - '**.md'
-      - '.github/ISSUE_TEMPLATE/**'
-
+    paths-ignore: ['**.md', '.github/ISSUE_TEMPLATE/**']
 permissions:
   contents: read
-
 concurrency:
   group: quietscroll-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: SysAdminDoc/HushFeed
+          ref: 49eaa978bbc0e62544365d7b65521055b390ecc3
+          path: engine
           persist-credentials: false
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
-      - name: Compile and check the Android bundle
-        run: ./gradlew :patches:buildAndroid --no-daemon
+          cache: gradle
+      - name: Prepare selected modules and run QuietScroll tests
+        run: |
+          python3 quietscroll/prepare.py
+          if test -f quietscroll/RuleTest.java; then
+            mkdir -p /tmp/qstest
+            javac --release 11 -d /tmp/qstest quietscroll/Rules.java quietscroll/RuleTest.java
+            java -ea -cp /tmp/qstest app.morphe.extension.tiktok.quietscroll.RuleTest
+          fi
+      - name: Compile Android and index the actual bundle
+        working-directory: engine
+        run: |
+          ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=3 --console=plain
+      - name: Check catalog and package private test files
+        run: python3 quietscroll/verify.py
       - uses: actions/upload-artifact@v7
         with:
-          name: quietscroll-${{ github.sha }}
-          path: patches/build/libs/patches-*.mpp
+          name: QuietScroll-${{ github.sha }}
+          path: out/
           if-no-files-found: error
           retention-days: 7

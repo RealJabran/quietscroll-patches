@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,shutil,hashlib,zipfile
+out=Path('out')
+out.mkdir(exist_ok=True)
+base=Path('engine')
+catalog=base/'patches-list.json'
+items=json.loads(catalog.read_text())['patches']
+names={x['name'] for x in items}
+expected=set(json.loads(Path('quietscroll/catalog.json').read_text()))
+print('Expected',len(expected),'present',len(names),'missing',sorted(expected-names),'unexpected', sorted(names-expected))
+assert names==expected and len(items)==len(expected)
+for x in items:
+    assert '48.3.3' in x['compatiblePackages']['com.zhiliaoapp.musically'], x['name']
+    assert all(dep in names or dep in ('Patch','BytecodePatch','ResourcePatch','RawResourcePatch') for dep in x['dependencies']),x['name']
+bundle,=(base/'patches/build/release').glob('*.mpp')
+with zipfile.ZipFile(bundle) as z:
+    assert not z.testzip()
+    assert 'classes.dex' in z.namelist()
+    assert 'QuietScroll' in z.read('META-INF/MANIFEST.MF').decode()
+    assert not any(n.endswith('.apk') for n in z.namelist())
+file=out/'QuietScroll-0.1.0.mpp'
+shutil.copy(bundle,file)
+for p in [catalog,base/'NOTICE',base/'LICENSE',Path('README.md')]:shutil.copy(p,out/p.name)
+(out/'SHA256SUMS').write_text(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n')
+print('Verified',len(items),'entries',file.stat().st_size,'bytes')
