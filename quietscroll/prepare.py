@@ -28,7 +28,7 @@ print('Filtering source catalog',len(allowed),len(excluded))
 found=set()
 for file in kt.rglob('*.kt'):
     s=file.read_text()
-    for m in reversed(list(re.finditer(r'(?m)^(?P<decl>(?:(?:public|internal|private) +)?val +\w+\s*(?::[^=\n]+)?=\s*(?P<kind>bytecodePatch|resourcePatch|rawResourcePatch|patch)\()\s*name\s*=\s*"([^"]+)"',s))):
+    for m in reversed(list(re.finditer(r'(?m)^(?P<decl>(?:(?:public|internal|private) +)?val +\w+\s*(?::[^=\n]+)?=\s*(?P<kind>bytecodePatch|resourcePatch|rawResourcePatch|patch)\()\s*(?://[^\n]*\n\s*)*name\s*=\s*"([^"]+)"',s))):
         name=m[3]
         if name not in excluded: continue
         end=re.search(r'(?m)^\}\s*$',s[m.end():])
@@ -47,6 +47,9 @@ for f in java.rglob('*.java'):
     s=f.read_text()
     t=s.replace('"Hushfeed"','"QuietScroll"').replace('Hushfeed settings','QuietScroll settings').replace('"About Hushfeed"','"About QuietScroll"')
     if s!=t:write(f,t)
+assert not excluded-found
+# The official Morphe template uses the Maven Central group.
+edit(root/'gradle/libs.versions.toml','module = "app.morphe:morphe-patcher"', 'module = "io.github.morpheapp:morphe-patcher"')
 if (HERE/'integrate.py').exists():
     import runpy
     runpy.run_path(str(HERE/'integrate.py'),init_globals=dict(root=root, java=java, edit=edit, HERE=HERE, kt=kt))
