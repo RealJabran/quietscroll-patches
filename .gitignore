@@ -132,3 +132,18 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# Local Android packages, builds, credentials and device diagnostics
+*.apks
+*.apkm
+*.aab
+*.xapk
+*.mpp
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+.env.*
+/device-logs/
+/local-test/

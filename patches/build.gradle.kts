@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "io.github.realjabran.quietscroll"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "QuietScroll"
+        description = "Independent Android patches for TikTok, compatible with Morphe."
+        source = "https://github.com/RealJabran/quietscroll-patches.git"
+        author = "RealJabran"
+        contact = "https://github.com/RealJabran/quietscroll-patches/issues"
+        website = "https://github.com/RealJabran/quietscroll-patches"
         license = "GPLv3"
     }
 }
