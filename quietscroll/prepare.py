@@ -48,8 +48,6 @@ for f in java.rglob('*.java'):
     t=s.replace('"Hushfeed"','"QuietScroll"').replace('Hushfeed settings','QuietScroll settings').replace('"About Hushfeed"','"About QuietScroll"')
     if s!=t:write(f,t)
 assert not excluded-found
-# The official Morphe template uses the Maven Central group.
-edit(root/'gradle/libs.versions.toml','module = "app.morphe:morphe-patcher"', 'module = "io.github.morpheapp:morphe-patcher"')
 if (HERE/'integrate.py').exists():
     import runpy
     runpy.run_path(str(HERE/'integrate.py'),init_globals=dict(root=root, java=java, edit=edit, HERE=HERE, kt=kt))

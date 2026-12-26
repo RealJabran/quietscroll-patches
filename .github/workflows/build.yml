@@ -6,6 +6,7 @@ on:
     paths-ignore: ['**.md', '.github/ISSUE_TEMPLATE/**']
 permissions:
   contents: read
+  packages: read
 concurrency:
   group: quietscroll-${{ github.ref }}
   cancel-in-progress: true
@@ -38,6 +39,8 @@ jobs:
           fi
       - name: Compile Android and index the actual bundle
         working-directory: engine
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon --max-workers=3 --console=plain
       - name: Check catalog and package private test files
