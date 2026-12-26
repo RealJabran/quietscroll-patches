@@ -1,0 +1,80 @@
+name: Stage private Manager bundle
+on:
+  push:
+    branches: [dev]
+    paths: ['manager/release.json', '.github/workflows/manager.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency: manager-staging
+jobs:
+  stage:
+    if: github.repository == 'RealJabran/quietscroll-patches' && github.event.repository.private && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the selected build and check both file digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact=$(jq -er '.artifact | numbers' manager/release.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" > "$RUNNER_TEMP/artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/build.zip"
+          python3 - <<'PY'
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          temp = Path(os.environ['RUNNER_TEMP'])
+          release = json.loads(Path('manager/release.json').read_text())
+          meta = json.loads((temp/'artifact.json').read_text())
+          assert meta['workflow_run']['head_sha'] == release['source']
+          assert meta['workflow_run']['head_branch'] == 'dev'
+          version = release['version']
+          assert re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', version)
+          archive = temp/'build.zip'
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == release['archive_sha256']
+          folder = temp/'distribution'
+          folder.mkdir()
+          expected = 'QuietScroll-' + version + '.mpp'
+          with zipfile.ZipFile(archive) as z:
+              assert not z.testzip()
+              for file in [expected, 'NOTICE', 'LICENSE', 'patches-list.json', 'SHA256SUMS']:
+                  (folder/file).write_bytes(z.read(file))
+          bundle = folder/expected
+          assert hashlib.sha256(bundle.read_bytes()).hexdigest() == release['bundle_sha256']
+          assert json.loads((folder/'patches-list.json').read_text())['version'] == 'v' + version
+          with zipfile.ZipFile(bundle) as z:
+              assert not z.testzip() and not any(n.lower().endswith('.apk') for n in z.namelist())
+              assert 'Name: QuietScroll' in z.read('META-INF/MANIFEST.MF').decode()
+          PY
+      - name: Store a versioned private bundle and verify it through GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version manager/release.json)
+          digest=$(jq -er .bundle_sha256 manager/release.json)
+          branch=morphe-bundles
+          file="v$version/QuietScroll-$version.mpp"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            git switch -c "$branch" "origin/$branch"
+          else
+            git switch --orphan "$branch"
+          fi
+          if test -e "v$version"; then
+            diff -qr "v$version" "$RUNNER_TEMP/distribution"
+          else
+            cp -r "$RUNNER_TEMP/distribution" "v$version"
+            git add -f -- "v$version"
+            git commit -m "Store private QuietScroll $version for Morphe Manager"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          commit=$(git rev-parse HEAD)
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$commit" > "$RUNNER_TEMP/verify.mpp"
+          echo "$digest  $RUNNER_TEMP/verify.mpp" | sha256sum --check -
+          echo "Verified private bundle $commit/$file"

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [dev, main]
-    paths-ignore: ['**.md', '.github/ISSUE_TEMPLATE/**']
+    paths-ignore: ['**.md', '.github/ISSUE_TEMPLATE/**', '.github/workflows/manager.yml', 'manager/**', 'patches-bundle.json']
 permissions:
   contents: read
   packages: read
