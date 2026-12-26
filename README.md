@@ -10,6 +10,8 @@ On the dev branch, open Actions → Build QuietScroll. Download the artifact fro
 
 For the initial test, use an isolated device with the original global package com.zhiliaoapp.musically, 48.3.3 (2024803030). The desktop target is the dual-ABI nodpi APK. A previously modified APK is not a valid input. Do not uninstall your everyday copy or risk drafts. Start with Settings, Feed filter, Double-tap controls, Feed text sizes and Hide video overlays and let Morphe include dependencies. Do not stack another TikTok patch source. Use controls for content you can access and have permission to save.
 
+See the [Fedora build and optional phone test](https://github.com/RealJabran/quietscroll-patches/blob/dev/docs/TESTING.md) for the exact global input checksum, local build command and country checks.
+
 ### Editions and countries
 
 Use the same .mpp with each supported original APK separately. Global uses com.zhiliaoapp.musically 48.3.3. Lite uses com.zhiliaoapp.musically.go 47.8.2 and a smaller patch set. Trill (com.ss.android.ugc.trill), Douyin and other releases are untested and excluded.
