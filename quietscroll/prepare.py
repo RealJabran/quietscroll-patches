@@ -19,6 +19,8 @@ edit(root/'gradle.properties','version = 0.90.0','version = 0.1.0')
 gradle=root/'patches/build.gradle.kts'
 src=gradle.read_text().replace('https://github.com/SysAdminDoc/hushfeed','https://github.com/RealJabran/quietscroll-patches')
 src=src.replace('name = "Hushfeed"','name = "QuietScroll"').replace('author = "SysAdminDoc"','author = "RealJabran and Hushfeed contributors"')
+# The pinned checkout ships a different patch list. Regenerate it before verification.
+src=src.replace('finalizedBy(verifyBundle)', 'dependsOn("generatePatchesList")\n        finalizedBy(verifyBundle)')
 write(gradle,re.sub(r'description = "Hushfeed patches for TikTok [^"\n]*"', 'description = "QuietScroll for TikTok 48.3.3 and TikTok Lite 47.8.2, built for Morphe. Independent development build based on Hushfeed."',src))
 manifest=json.loads((root/'patches-list.json').read_text())
 excluded={x['name'] for x in manifest['patches']} - allowed
