@@ -2,6 +2,12 @@
 
 An independent, private development bundle for global TikTok 48.3.3 and selected TikTok Lite 47.8.2 features, built for Morphe. No APK or companion app is distributed. A build passing on GitHub does not prove the app runs on a phone.
 
+## Install on Android
+
+[Connect to Morphe Manager](https://morphe.software/add-source?github=RealJabran/quietscroll-patches&name=QuietScroll) · [Download the .mpp](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.1.0/QuietScroll-0.1.0.mpp) · [Private access and first test](docs/MANAGER.md)
+
+For updates, first configure a read-only token in Morphe Manager. For a quick local test, download the .mpp while signed in to GitHub and import it under Sources → + → Local. The [verified bundle](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.1.0) stays available after the Actions ZIP expires.
+
 ## Source
 QuietScroll adapts [HushFeed](https://github.com/SysAdminDoc/HushFeed/tree/49eaa978bbc0e62544365d7b65521055b390ecc3) by SysAdminDoc and contributors under GPLv3 with its section 7 notices. The build pins that revision, changes branding and filters modules according to quietscroll/catalog.json. Refer to the exact [license](https://github.com/SysAdminDoc/HushFeed/blob/49eaa978bbc0e62544365d7b65521055b390ecc3/LICENSE) and [notices](https://github.com/SysAdminDoc/HushFeed/blob/49eaa978bbc0e62544365d7b65521055b390ecc3/NOTICE). Original code and credits remain in the source. This is a modified project, independent of HushFeed, Morphe and TikTok.
 
