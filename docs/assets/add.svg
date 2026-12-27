@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="48" viewBox="0 0 303 48" role="img" aria-label="Add to Morphe Manager">
+ <rect x=".5" y=".5" width="302" height="47" rx="11" fill="#a6f5cf" stroke="#76b7a4"/>
+ <g fill="none" stroke="#0b2a33"><path d="M27 16v16M19 24h16" stroke-width="2.6" stroke-linecap="round"/></g>
+ <text font-family="DejaVu Sans, sans-serif" x="49" y="30" font-size="17" font-weight="bold" fill="#0b2a33">Add to Morphe Manager</text>
+</svg>

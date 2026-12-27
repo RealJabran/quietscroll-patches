@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="48" viewBox="0 0 242 48" role="img" aria-label="Download .mpp">
+ <rect x=".5" y=".5" width="241" height="47" rx="11" fill="#103b41" stroke="#76b7a4"/>
+ <g fill="none" stroke="#e8fff9"><path d="M27 14v14m-6-6 6 6 6-6M18 30v4h18v-4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <text font-family="DejaVu Sans, sans-serif" x="49" y="30" font-size="17" font-weight="bold" fill="#e8fff9">Download .mpp</text>
+</svg>

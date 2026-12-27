@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "created_at": "2026-12-26T08:11:47Z",
-  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/8ce8e15076ef62ea2a46f2148293a65970c7bc3f/v0.1.0/QuietScroll-0.1.0.mpp",
-  "description": "QuietScroll 0.1.0 for TikTok 48.3.3 and selected Lite 47.8.2 features. Tested on the global APK with 4, 124 and 133 patches. Phone launch and Lite remain untested. Private unsigned test bundle."
+  "version": "0.2.0",
+  "created_at": "2026-12-27T04:51:22Z",
+  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/433714cb516f93caf6d355978a1c2e74caf4d24f/v0.2.0/QuietScroll-0.2.0.mpp",
+  "description": "Enable QuietScroll test copy on global TikTok 48.3.3 to build QuietScroll Test with separate app data. Default ID is app.quietscroll.tiktok. Keep the same ID and signing key for updates. This option is off by default. Never uninstall your daily app for a test. APK rebuilds passed, Android runtime testing pending."
 }

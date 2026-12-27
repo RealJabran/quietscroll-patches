@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="356" viewBox="0 0 1200 356" role="img" aria-labelledby="title desc">
+<title id="title">QuietScroll</title>
+<desc id="desc">Morphe patches for TikTok on Android. Two tilted screens share a moonlit coastline.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".34"><stop stop-color="#071a23"/><stop offset=".55" stop-color="#0d3039"/><stop offset="1" stop-color="#12615e"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3d7181"/><stop offset=".56" stop-color="#98e7cc"/><stop offset="1" stop-color="#f8e5ac"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#2c9f99"/><stop offset="1" stop-color="#07343e"/></linearGradient>
+  <linearGradient id="silver" x2=".84" y2="1"><stop stop-color="#c4ffdf"/><stop offset="1" stop-color="#5dbeb5"/></linearGradient>
+  <clipPath id="frame"><rect width="1200" height="356" rx="28"/></clipPath>
+  <clipPath id="glass"><rect x="0" y="0" width="161" height="272" rx="20"/></clipPath>
+  <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#9ddcbd" opacity=".2"/></pattern>
+</defs>
+<g clip-path="url(#frame)">
+ <path fill="url(#bg)" d="M0 0h1200v356H0z"/>
+ <path fill="url(#grid)" d="M640 0h560v356H640z"/>
+ <g stroke="#76e2bd" fill="none" opacity=".28" transform="rotate(-21 935 176)">
+  <ellipse cx="935" cy="176" rx="238" ry="174"/><ellipse cx="935" cy="176" rx="272" ry="198"/><ellipse cx="935" cy="176" rx="306" ry="222"/>
+ </g>
+ <g transform="translate(790 50) rotate(-13 80 131)">
+   <rect x="-6" y="-6" width="173" height="284" rx="25" fill="#15383f" stroke="#6db3a6" stroke-width="2"/>
+   <g clip-path="url(#glass)">
+    <rect width="161" height="272" fill="#21585d"/>
+    <circle cx="69" cy="110" r="37" fill="#8ac7b2"/>
+    <path d="M-5 124 Q25 128 51 147 T166 135V274H-5Z" fill="#163941"/>
+    <path d="M-5 161 Q40 146 85 165 T167 152V274H-5Z" fill="#29726e"/>
+    <path d="M-5 194 Q36 173 89 198 T167 178V274H-5Z" fill="#103235"/>
+    <path d="M18 229h48m-48 12h77" stroke="#72a49b" stroke-width="5" stroke-linecap="round"/>
+   </g>
+ </g>
+ <g transform="translate(932 37) rotate(11 81 136)">
+  <rect x="-13" y="3" width="176" height="288" rx="28" fill="#03131d" opacity=".38"/>
+  <rect x="-7" y="-7" width="175" height="286" rx="27" fill="#0b2b34" stroke="url(#silver)" stroke-width="3"/>
+  <g clip-path="url(#glass)">
+   <rect width="161" height="272" fill="url(#sky)"/>
+   <circle cx="93" cy="105" r="40" fill="#fff6c7"/>
+   <path d="M0 126 L19 116 36 123 55 114 87 138 112 126 136 119 152 104 166 108V161H0Z" fill="#4a9686"/>
+   <path d="M0 117Q23 118 49 143L80 155 145 137 161 123V170H0Z" fill="#28645f"/>
+   <path d="M0 155H162V274H0Z" fill="url(#sea)"/>
+   <path d="M78 160h26m-37 6h29m-13 7h36m-50 8h29m-23 9h37m-45 9h17" stroke="#feefba" stroke-width="2" opacity=".74" stroke-linecap="round"/>
+   <path d="M0 178Q36 175 53 199L97 230 162 219V273H0Z" fill="#0a3d42"/>
+   <path d="M0 240L80 217Q120 180 161 177V273H0Z" fill="#062733"/>
+   <path d="M19 226h44m-44 12h78" stroke="#a0e3c7" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#eafff4"><circle cx="140" cy="192" r="6"/><circle cx="140" cy="212" r="6"/><circle cx="140" cy="232" r="6"/></g>
+   <rect x="57" y="8" width="47" height="8" rx="4" fill="#10323a"/>
+  </g>
+ </g>
+ <g fill="#d3ffe2"><path d="M719 84q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15M1135 232q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12"/><circle cx="1107" cy="37" r="3"/><circle cx="738" cy="267" r="3"/></g>
+ <g font-family="DejaVu Sans, sans-serif">
+  <g transform="translate(69 60)" stroke="#a6f5cf" stroke-linecap="round" fill="none" stroke-width="6"><circle cx="21" cy="21" r="19"/><path d="M16 14v14m10-14v14m7 6 10 9"/></g>
+  <text x="135" y="90" font-size="19" letter-spacing="4" font-weight="bold" fill="#b0ebd2">MORPHE  /  ANDROID</text>
+  <text x="60" y="205" font-size="93" letter-spacing="-5" font-weight="bold" fill="#f4fcf8">Quiet<tspan fill="#a6f5cf">Scroll</tspan></text>
+  <text x="68" y="268" fill="#d0e4e3" font-size="28">Feed filters, study tools and a separate</text>
+  <text x="68" y="305" fill="#d0e4e3" font-size="28">test copy of TikTok.</text>
+ </g>
+</g>
+</svg>
