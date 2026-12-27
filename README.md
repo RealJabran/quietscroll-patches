@@ -15,12 +15,22 @@
   <a href="CHANGELOG.md"><b>What's new</b></a>
 </p>
 
+## Add once, update in Manager
+
+On Android, tap **[Add to Morphe Manager](https://morphe.software/add-source?github=RealJabran/quietscroll-patches&name=QuietScroll)** and confirm. No GitHub login or token is needed. If the link opens in a browser, go to **Sources → + → Remote** and paste the repository address.
+
+```text
+https://github.com/RealJabran/quietscroll-patches
+```
+
+Keep the remote source enabled for future bundle updates. Repatch your original APK to apply a new version to TikTok. [Scan the QR code or troubleshoot setup](docs/MANAGER.md).
+
 ## Try QuietScroll alongside TikTok
 
 **Version 0.2.0** adds an optional second installation for global TikTok. Your existing app keeps its own data. The new copy starts with its own settings and sign-in. QuietScroll Studio lives inside TikTok and needs no companion app.
 
 > [!TIP]
-> **Already connected?** In Morphe Manager, open **Sources → QuietScroll → Update** and check for **0.2.0**. For a first import, [connect the private source](docs/MANAGER.md) or [download the bundle](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp) while signed in to GitHub and choose **Sources → + → Local**.
+> **Already connected?** Select **Sources → QuietScroll → Update**. For a manual install, [download the bundle](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp) and choose **Sources → + → Local**.
 
 1. Turn on **Expert mode**. Choose the original global **TikTok 48.3.3** APK.
 2. Enable **QuietScroll test copy**. Leave **Package name** at `app.quietscroll.tiktok`. Enable **Settings** for Studio. Use only one package-renaming patch.
@@ -54,6 +64,6 @@ Open **Settings and privacy → QuietScroll → QuietScroll Studio**.
 
 ## Source and attribution
 
-QuietScroll is an independent adaptation of [HushFeed](https://github.com/SysAdminDoc/HushFeed/tree/49eaa978bbc0e62544365d7b65521055b390ecc3) by SysAdminDoc and contributors. The [build workflow](.github/workflows/build.yml) applies the [QuietScroll changes](quietscroll) to a pinned revision. The [private bundle](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.2.0) includes the [GPLv3 license](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.2.0/LICENSE), [section 7 notices](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.2.0/NOTICE), patch index and checksum.
+QuietScroll is an independent adaptation of [HushFeed](https://github.com/SysAdminDoc/HushFeed/tree/49eaa978bbc0e62544365d7b65521055b390ecc3) by SysAdminDoc and contributors. The [build workflow](.github/workflows/build.yml) applies the [QuietScroll changes](quietscroll) to a pinned revision. The [versioned bundle](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.2.0) includes the [GPLv3 license](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.2.0/LICENSE), [section 7 notices](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.2.0/NOTICE), patch index and checksum.
 
 This repository distributes an unsigned development patch bundle. Keep APKs, signing keys, access tokens and device logs private.

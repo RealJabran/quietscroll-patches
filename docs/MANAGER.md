@@ -2,23 +2,24 @@
 
 [← QuietScroll](../README.md)  /  Android
 
-Already have QuietScroll? Tap the update arrow in **Sources → QuietScroll**. Check for **0.2.0**. For a local source, choose the [new file](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp) when prompted. An update changes the patch bundle. Repatch the original APK to change the installed app.
+## Connect the public source
 
-## Connect the private source
+<img align="right" width="156" src="assets/manager-qr.svg" alt="Scan to add QuietScroll to Morphe Manager"/>
 
-<img align="right" width="156" src="assets/manager-qr.svg" alt="Scan to add QuietScroll to Manager after configuring read access"/>
+1. Install or update [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/latest).
+2. On Android, [add QuietScroll to Manager](https://morphe.software/add-source?github=RealJabran/quietscroll-patches&name=QuietScroll) or scan the QR code. Confirm **RealJabran/quietscroll-patches**. No GitHub token or sign-in is required.
+3. If the link opens a browser, choose **Sources → + → Remote** in Manager and paste `https://github.com/RealJabran/quietscroll-patches`.
+4. Open **Sources → QuietScroll** and confirm version **0.2.0** or newer. Keep the source enabled for updates. The circular arrow checks for them immediately.
 
-The QR code opens the same Add source link as step 4. It contains no credentials. If you prefer to avoid storing a GitHub token in Manager, [import a local file](#import-without-a-token).
+## Updating an existing installation
 
-1. Install or update [Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases/latest). In Settings, enable Expert mode. You can leave it on while testing.
-2. Open [GitHub's read-only token form](https://github.com/settings/personal-access-tokens/new?name=QuietScroll+Manager&target_name=RealJabran&expires_in=90&contents=read). Select **Only select repositories** and **RealJabran/quietscroll-patches**. Confirm that Contents has read-only access, with no write access. Use a short expiry. Keep the token private.
-3. In Manager, open **Settings → Updates → Access tokens → GitHub**. Some versions label the field **GitHub PAT**. Paste the token there, check that GitHub recognizes your account, and save. Leave token export off.
-4. On Android, tap [Add QuietScroll to Morphe Manager](https://morphe.software/add-source?github=RealJabran/quietscroll-patches&name=QuietScroll) and confirm the source. If Android opens a browser instead, go to **Sources → + → Remote** and paste `https://github.com/RealJabran/quietscroll-patches`.
-5. Check that QuietScroll shows version 0.2.0. If the repository looks unavailable, check token expiry, repository selection and read access. The update arrow on the source card checks for new bundles. Repatch the original APK to use a new version.
+- **Already added as a remote source?** Use **Update** on the existing source card. You can remove a dedicated QuietScroll token from Manager and revoke it in GitHub if no other integration needs it.
+- **Previously imported a local file?** A local source needs manual file updates. Save your patch selections, disable the local copy and add the remote source above. Keep only one QuietScroll source enabled.
+- **New version available?** Apply it to the original APK again. For an existing test copy, keep the same package ID and signing key. A bundle update does not reinstall TikTok.
 
-## Import without a token
+## Manual import
 
-While signed in to GitHub as a repository reader, [download QuietScroll-0.2.0.mpp](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp). If prompted to view the file on GitHub, choose Download raw file. Open **Sources → + → Local** in Manager and select it. Use one QuietScroll source at a time. Local sources need a manual update.
+[Download QuietScroll-0.2.0.mpp](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp). If prompted to view the file on GitHub, choose Download raw file. Open **Sources → + → Local** in Manager and select it. Use one QuietScroll source at a time. Local sources need a manual update.
 
 ## Install the test copy
 
@@ -46,13 +47,15 @@ Use the same package ID and the same Manager signing key for future updates to t
 | Symptom | What to check |
 | --- | --- |
 | Manager opens a web page | Paste the repository address into **Sources → + → Remote**. |
-| Source unavailable | Check GitHub access and token expiry or use the local file. |
+| Source unavailable | Check the repository URL and network connection. Try the update arrow, or use the local file. |
 | The clone option is missing | Check for version 0.2.0, Expert mode, the global 48.3.3 APK and the QuietScroll source. |
 | Android asks to remove TikTok | Cancel. Confirm the clone patch was selected and no second rename patch is active. |
 | Startup or sign-in fails | Leave your everyday app installed. Report which of the five patches you used and the first error, with personal data removed. |
 
-The private bundle is unsigned. The exact file SHA-256 is `f06eb67ff5e83f40ce2fc35734a55d0e10ef1bb7736d9e23b6932a90fe074ccd`. No TikTok APK is hosted here.
+The development bundle is unsigned. The exact file SHA-256 is `f06eb67ff5e83f40ce2fc35734a55d0e10ef1bb7736d9e23b6932a90fe074ccd`. No TikTok APK is hosted here.
 
 ## Maintain the source
 
-Build on dev. After testing a new version, update manager/release.json there with the exact build revision, artifact ID and digests before the Actions artifact expires. The staging job checks the archive, bundle and commit, stores only the bundle, index, checksum and attribution files on morphe-bundles and verifies the private download. Existing version directories are immutable in this workflow. Use the verified commit path for download_url in patches-bundle.json. Update the version, creation time, description and documentation, then promote the tested changes to main. Manager reads the metadata on main. Staging alone does not switch users to a new file.
+Build on dev. After testing a new version, update manager/release.json there with the exact build revision, artifact ID and digests before the Actions artifact expires. The staging job checks the archive, bundle and commit, stores only the bundle, index, checksum and attribution files on morphe-bundles and verifies the public download. Existing version directories are immutable in this workflow. Use the verified commit path for download_url in patches-bundle.json. Update the version, creation time, description and documentation, then promote the tested changes to main. Manager reads the metadata on main. Staging alone does not switch users to a new file.
+
+[Source checks](https://github.com/RealJabran/quietscroll-patches/actions/workflows/manager.yml) download the live metadata and versioned bundle without credentials and verify the checksum after promotion.

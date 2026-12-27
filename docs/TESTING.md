@@ -15,7 +15,7 @@ The .mpp contains patch definitions for both listed targets. Choose one unmodifi
 
 ## Check the global input
 
-For a first run, make a new private folder outside the source checkout. Copy the [original dual-ARM APK](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-videos-shop-live-48-3-3-release/tiktok-videos-shop-live-48-3-3-android-apk-download/) there as `original.apk`. From the [verified private folder](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.2.0), download QuietScroll-0.2.0.mpp and SHA256SUMS into the same folder. Place the official [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop/releases/latest) all-in-one JAR there as `morphe-desktop.jar`. Use Java 21 or newer.
+For a first run, make a new private folder outside the source checkout. Copy the [original dual-ARM APK](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-videos-shop-live-48-3-3-release/tiktok-videos-shop-live-48-3-3-android-apk-download/) there as `original.apk`. From the [verified bundle folder](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.2.0), download QuietScroll-0.2.0.mpp and SHA256SUMS into the same folder. Place the official [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop/releases/latest) all-in-one JAR there as `morphe-desktop.jar`. Use Java 21 or newer.
 
 Open a terminal inside that folder and run each check. Stop if either checksum fails. The first hash is specific to the 485,042,032-byte global APK. A different file needs its own verification.
 
@@ -26,7 +26,7 @@ sha256sum --check SHA256SUMS
 java -jar morphe-desktop.jar list-patches --patches QuietScroll-0.2.0.mpp
 ```
 
-The artifact checksum detects file damage. It does not establish who produced the patch file. Only use your own build from the private repository.
+The artifact checksum detects file damage. It does not establish who produced the patch file. Use the official QuietScroll repository or your own verified build.
 
 ## Build a small test APK
 
@@ -69,7 +69,7 @@ The original global input matched the published file digest, signing certificate
 
 ### Version 0.2.0
 
-[Build](https://github.com/RealJabran/quietscroll-patches/actions/runs/52058806522) · [Private download verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52059364596)
+[Build](https://github.com/RealJabran/quietscroll-patches/actions/runs/52058806522) · [Download verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52059364596)
 
 Morphe Desktop 2.8.0 rebuilt the original dual-ARM APK locally on 27 December 2026. The temporary outputs were unsigned. The global catalog now contains 134 patches, including 17 for Lite. The test copy option is global only.
 
@@ -91,7 +91,7 @@ Pass `--package app.quietscroll.sandbox` or `--label "My Name"` to check a custo
 
 ### Version 0.1.0 · 26 December 2026
 
-The [private build](https://github.com/RealJabran/quietscroll-patches/actions/runs/51919464753) from source revision `1819ffc5b728153fc3c1ae0da2b62a9dce0e35e6` generated 133 global entries, including 17 also targeting Lite. The SHA-256 of the .mpp was `26aefff51c045cbd7a8acd0b73a5651f26c91e2b9f791fcec093c770a4ae5d76`. A local test used the Linux JVM with [Morphe Desktop 2.8.0 from its project CI](https://github.com/MorpheApp/morphe-desktop/actions/runs/50938208552), a separate scratch directory and the global input identified above. All test outputs were unsigned and confined to the test workspace.
+The [initial build](https://github.com/RealJabran/quietscroll-patches/actions/runs/51919464753) from source revision `1819ffc5b728153fc3c1ae0da2b62a9dce0e35e6` generated 133 global entries, including 17 also targeting Lite. The SHA-256 of the .mpp was `26aefff51c045cbd7a8acd0b73a5651f26c91e2b9f791fcec093c770a4ae5d76`. A local test used the Linux JVM with [Morphe Desktop 2.8.0 from its project CI](https://github.com/MorpheApp/morphe-desktop/actions/runs/50938208552), a separate scratch directory and the global input identified above. All test outputs were unsigned and confined to the test workspace.
 
 | Selection | Post countries input | Result |
 | --- | --- | --- |

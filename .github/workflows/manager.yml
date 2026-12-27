@@ -1,16 +1,17 @@
-name: Stage private Manager bundle
+name: Morphe Manager source
 on:
   push:
-    branches: [dev]
-    paths: ['manager/release.json', '.github/workflows/manager.yml']
+    branches: [dev, main]
+    paths: ['manager/release.json', '.github/workflows/manager.yml', 'patches-bundle.json']
   workflow_dispatch:
-permissions:
-  contents: write
-  actions: read
-concurrency: manager-staging
+permissions: {}
 jobs:
   stage:
-    if: github.repository == 'RealJabran/quietscroll-patches' && github.event.repository.private && github.ref == 'refs/heads/dev'
+    if: github.repository == 'RealJabran/quietscroll-patches' && github.ref == 'refs/heads/dev'
+    concurrency: manager-staging
+    permissions:
+      actions: read
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -49,9 +50,7 @@ jobs:
               assert not z.testzip() and not any(n.lower().endswith('.apk') for n in z.namelist())
               assert 'Name: QuietScroll' in z.read('META-INF/MANIFEST.MF').decode()
           PY
-      - name: Store a versioned private bundle and verify it through GitHub
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Store a versioned bundle and verify it through GitHub
         run: |
           set -euo pipefail
           version=$(jq -er .version manager/release.json)
@@ -71,10 +70,44 @@ jobs:
           else
             cp -r "$RUNNER_TEMP/distribution" "v$version"
             git add -f -- "v$version"
-            git commit -m "Store private QuietScroll $version for Morphe Manager"
+            git commit -m "Store QuietScroll $version for Morphe Manager"
             git push origin "HEAD:refs/heads/$branch"
           fi
           commit=$(git rev-parse HEAD)
-          curl --fail --silent --show-error --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$commit/$file" --output "$RUNNER_TEMP/verify.mpp"
+          curl --fail --silent --show-error --retry 3 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$commit/$file" --output "$RUNNER_TEMP/verify.mpp"
           echo "$digest  $RUNNER_TEMP/verify.mpp" | sha256sum --check -
-          echo "Verified private bundle $commit/$file"
+          echo "Verified bundle $commit/$file"
+
+  public-source:
+    name: Check anonymous Manager downloads
+    if: github.repository == 'RealJabran/quietscroll-patches' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the release metadata and bundle without credentials
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY"
+          fetch() {
+            curl --disable --fail --silent --show-error --retry 4 --retry-all-errors --max-time 60 "$1" -o "$2"
+          }
+          fetch "$base/$GITHUB_SHA/manager/release.json" release.json
+          fetch "$base/$GITHUB_SHA/patches-bundle.json" intended.json
+          # Check the branch URL used by Manager, allowing the public CDN to refresh.
+          for attempt in {1..6}; do
+            fetch "$base/main/patches-bundle.json?check=$GITHUB_RUN_ID-$attempt" manager.json
+            if cmp -s manager.json intended.json; then break; fi
+            sleep 5
+          done
+          cmp manager.json intended.json
+          version=$(jq -er .version manager.json)
+          test "$version" = "$(jq -er .version release.json)"
+          url=$(jq -er .download_url manager.json)
+          suffix="${url#"$base/"}"
+          revision="${suffix%%/*}"
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          test "$url" = "$base/$revision/v$version/QuietScroll-$version.mpp"
+          fetch "$url" bundle.mpp
+          echo "$(jq -er .bundle_sha256 release.json)  bundle.mpp" | sha256sum --check -
+          unzip -tqq bundle.mpp
+          echo "Anonymous Manager source and bundle verified for $version"

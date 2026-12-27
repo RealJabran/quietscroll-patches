@@ -1,5 +1,9 @@
 # QuietScroll releases
 
+## Public Manager source · 27 December 2026
+
+QuietScroll now supports anonymous updates from the [public repository](https://github.com/RealJabran/quietscroll-patches). Existing remote users can keep their source. The 0.2.0 bundle is unchanged.
+
 ## 0.2.0 · 27 December 2026
 
 [Add source](https://morphe.software/add-source?github=RealJabran/quietscroll-patches&name=QuietScroll) · [Download the bundle](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.2.0/QuietScroll-0.2.0.mpp) · [Build log](https://github.com/RealJabran/quietscroll-patches/actions/runs/52058806522)
