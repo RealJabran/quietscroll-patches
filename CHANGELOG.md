@@ -1,5 +1,13 @@
 # QuietScroll releases
 
+## 0.4.0 · 27 December 2026
+
+[Download patch bundle](https://raw.githubusercontent.com/RealJabran/quietscroll-patches/739147931a8b9a77e4805e2120bc42cf2971ec30/v0.4.0/QuietScroll-0.4.0.mpp) · [Build and tests](https://github.com/RealJabran/quietscroll-patches/actions/runs/52068550512) · [Source verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52069061678)
+
+- Restore Home, the tab bar and the settings shortcut from the header or the recovery prompt.
+- Choose recommended defaults to reset the main settings, country choices and active account’s Studio filters. Keep supported ad filtering, link cleanup and access to saved notes.
+- Choose a country for upcoming For You recommendations on global TikTok. The selection is optional and results depend on TikTok.
+
 ## 0.3.0 · 27 December 2026
 
 [Download patch bundle](https://raw.githubusercontent.com/RealJabran/quietscroll-patches/0d9e89ce301dbf7dce1d57fdac83c292974c493e/v0.3.0/QuietScroll-0.3.0.mpp) · [Build and tests](https://github.com/RealJabran/quietscroll-patches/actions/runs/52065007441) · [Source verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52065637782)

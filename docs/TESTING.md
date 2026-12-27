@@ -15,7 +15,7 @@ The .mpp contains patch definitions for both listed targets. Choose one unmodifi
 
 ## Check the global input
 
-For a first run, make a new private folder outside the source checkout. Copy the [original dual-ARM APK](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-videos-shop-live-48-3-3-release/tiktok-videos-shop-live-48-3-3-android-apk-download/) there as `original.apk`. From the [verified bundle folder](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.3.0), download QuietScroll-0.3.0.mpp and SHA256SUMS into the same folder. Place the official [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop/releases/latest) all-in-one JAR there as `morphe-desktop.jar`. Use Java 21 or newer.
+For a first run, make a new private folder outside the source checkout. Copy the [original dual-ARM APK](https://www.apkmirror.com/apk/tiktok-pte-ltd/tik-tok-including-musical-ly/tiktok-videos-shop-live-48-3-3-release/tiktok-videos-shop-live-48-3-3-android-apk-download/) there as `original.apk`. From the [verified bundle folder](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.4.0), download QuietScroll-0.4.0.mpp and SHA256SUMS into the same folder. Place the official [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop/releases/latest) all-in-one JAR there as `morphe-desktop.jar`. Use Java 21 or newer.
 
 Open a terminal inside that folder and run each check. Stop if either checksum fails. The first hash is specific to the 485,042,032-byte global APK. A different file needs its own verification.
 
@@ -23,7 +23,7 @@ Open a terminal inside that folder and run each check. Stop if either checksum f
 java -version
 printf '%s  original.apk\n' 1440dacb5f574e5fa2a4d0010914e056543e2667395cad8978a662e0db8cf890 | sha256sum --check -
 sha256sum --check SHA256SUMS
-java -jar morphe-desktop.jar list-patches --patches QuietScroll-0.3.0.mpp
+java -jar morphe-desktop.jar list-patches --patches QuietScroll-0.4.0.mpp
 ```
 
 The artifact checksum detects file damage. It does not establish who produced the patch file. Use the official QuietScroll repository or your own verified build.
@@ -34,8 +34,9 @@ Use a fresh output filename. The command writes a local APK and does not install
 
 ```bash
 java -jar morphe-desktop.jar patch \
-  --patches QuietScroll-0.3.0.mpp --exclusive \
+  --patches QuietScroll-0.4.0.mpp --exclusive \
   --enable 'QuietScroll test copy' \
+  --enable 'QuietScroll For You region' \
   --enable 'Settings' --enable 'Feed filter' \
   --enable 'QuietScroll country preferences' \
   --enable 'Double-tap controls' \
@@ -66,6 +67,16 @@ If the second command prints an APK path, the test package is already installed.
 ## What has been checked
 
 The original global input matched the published file digest, signing certificate fingerprint and package metadata. Static inspection found the feed response and list, post region and author data, music name, account lookup and player progress methods. Local simulations checked the country filter, missing metadata, base exclusions, preview mode, one-time restore, account changes, playback totals and loop cancellation. The separate rebuild results below cover patch application. No installed app was launched. The Lite APK has not been inspected.
+
+### Version 0.4.0
+
+[Build and Android 14 simulation](https://github.com/RealJabran/quietscroll-patches/actions/runs/52068550512) · [Bundle verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52069061678)
+
+Robolectric checks the recommendation picker, country selection and off switch, non-feed requests, preservation of unrelated fields, Home-only repair, recommended reset and preservation of notes and recap totals. The regional tests use local fixture maps. No account or live TikTok request was used.
+
+Two unsigned global 48.3.3 rebuilds passed local manifest checks with Morphe Desktop 2.8.0. The small build used WORLD. The default selection plus QuietScroll test copy used US,PK. The recommendation adapter and recovery controls were present in both. Device launch, actual recommendation changes and Lite remain unverified.
+
+To test on a device, first confirm Home is visible after a restart. Set **For You region** to United States, leave **Feed countries** on Worldwide, refresh and check the status. Compare a fresh batch with the default on the same account. Keep screenshots free of account data.
 
 ### Version 0.3.0
 

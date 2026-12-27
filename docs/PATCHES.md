@@ -1,8 +1,8 @@
 # Patch catalog
 
-[← QuietScroll](../README.md) · [Android setup](MANAGER.md) · [Full patch descriptions and options](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.3.0/patches-list.json)
+[← QuietScroll](../README.md) · [Android setup](MANAGER.md) · [Full patch descriptions and options](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.4.0/patches-list.json)
 
-All 136 entries target global TikTok 48.3.3. The default selection includes 126. Selecting a patch adds it to the APK. Individual settings in the app may still be off.
+All 137 entries target global TikTok 48.3.3. The default selection includes 127. Selecting a patch adds it to the APK. Individual settings in the app may still be off.
 
 [Comments](#comments) · [Downloads](#downloads) · [Feed](#feed) · [Inbox](#inbox) · [Interaction](#interaction) · [Interface](#interface) · [Performance](#performance) · [Playback](#playback) · [Privacy](#privacy) · [Search](#search) · [Settings](#settings)
 
@@ -63,6 +63,7 @@ Always show publish date · Block contact list access · Block installed app sca
 | Hide video overlays | Default | Yes |
 | Not interested button | Default | — |
 | **QuietScroll country preferences** | Default | Yes |
+| **QuietScroll For You region** | Default | — |
 | Remove avatar rings | Default | — |
 | Show author region | Default | Yes |
 | Show engagement rate | Default | — |

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://morphe.software/add-source?github=RealJabran/quietscroll-patches&amp;name=QuietScroll"><img src="docs/assets/add.svg" width="252" alt="Add to Morphe Manager"/></a>
   &nbsp;
-  <a href="https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.3.0/QuietScroll-0.3.0.mpp"><img src="docs/assets/download.svg" width="201" alt="Download QuietScroll-0.3.0.mpp"/></a>
+  <a href="https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.4.0/QuietScroll-0.4.0.mpp"><img src="docs/assets/download.svg" width="201" alt="Download QuietScroll-0.4.0.mpp"/></a>
 </p>
 
 <p align="center">
@@ -27,13 +27,13 @@ Keep the remote source enabled for future bundle updates. Repatch your original 
 
 ## Try QuietScroll alongside TikTok
 
-**Version 0.3.0** adds sign-in compatibility for the optional test copy, a searchable country picker and a new Studio menu. Your existing app keeps its own data. The test copy needs its own sign-in.
+**Version 0.4.0** adds a Home button repair, recommended defaults and a For You region preference. Your existing app keeps its own data. The test copy needs its own sign-in.
 
 > [!TIP]
-> **Already connected?** Select **Sources → QuietScroll → Update**. For a manual install, [download the bundle](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.3.0/QuietScroll-0.3.0.mpp) and choose **Sources → + → Local**.
+> **Already connected?** Select **Sources → QuietScroll → Update**. For a manual install, [download the bundle](https://github.com/RealJabran/quietscroll-patches/raw/refs/heads/morphe-bundles/v0.4.0/QuietScroll-0.4.0.mpp) and choose **Sources → + → Local**.
 
 1. Turn on **Expert mode**. Choose the original global **TikTok 48.3.3** APK.
-2. Enable **QuietScroll test copy**. Leave **Package name** at `app.quietscroll.tiktok`. Enable **Settings**, **Feed filter** and **QuietScroll country preferences**. Allow **Run beside the store app** and **Fix Google login** as dependencies. Use only one package-renaming patch.
+2. Enable **QuietScroll test copy**. Leave **Package name** at `app.quietscroll.tiktok`. Enable **Settings**, **Feed filter**, **QuietScroll country preferences** and **QuietScroll For You region**. Allow **Run beside the store app** and **Fix Google login** as dependencies. Use only one package-renaming patch.
 3. Tap **Patch** and then **Save**. For a first installation, look for **QuietScroll Test** as a new app.
 
 > [!WARNING]
@@ -43,10 +43,16 @@ Keep the remote source enabled for future bundle updates. Repatch your original 
 
 | Original APK | Available patches | Separate test copy | Verification |
 | --- | ---: | --- | --- |
-| TikTok **48.3.3** | [136](docs/PATCHES.md) | Optional | [Two APK rebuilds passed](docs/TESTING.md#version-030) |
+| TikTok **48.3.3** | [137](docs/PATCHES.md) | Optional | [Two APK rebuilds passed](docs/TESTING.md#version-040) |
 | TikTok Lite **47.8.2** | [17](docs/PATCHES.md#lite) | Unavailable | Catalog checked only |
 
 The counts overlap. Phone launch, sign-in and playback still need device testing. Trill and Douyin are outside this release.
+
+## Restore Home or try a new region
+
+**Lost Home?** Choose **Restore Home** on the launch prompt or open **QuietScroll → Reset settings → Restore Home only**. Restart the patched app. For a wider reset, choose **Recommended defaults**. This keeps supported ad filters on and restores navigation.
+
+**Want US recommendations?** On global TikTok, choose **QuietScroll → For You region → United States**. Refresh For You, then reopen the menu to see whether a request carried the preference. TikTok chooses the results. [How the region options differ](docs/STUDIO.md#for-you-region).
 
 ## Inside Studio
 
@@ -64,6 +70,6 @@ Open **Settings and privacy → QuietScroll → Studio**.
 
 ## Source and attribution
 
-QuietScroll is an independent adaptation of [HushFeed](https://github.com/SysAdminDoc/HushFeed/tree/49eaa978bbc0e62544365d7b65521055b390ecc3) by SysAdminDoc and contributors. The [build workflow](.github/workflows/build.yml) applies the [QuietScroll changes](quietscroll) to a pinned revision. The [versioned bundle](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.3.0) includes the [GPLv3 license](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.3.0/LICENSE), [section 7 notices](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.3.0/NOTICE), patch index and checksum.
+QuietScroll is an independent adaptation of [HushFeed](https://github.com/SysAdminDoc/HushFeed/tree/49eaa978bbc0e62544365d7b65521055b390ecc3) by SysAdminDoc and contributors. The [build workflow](.github/workflows/build.yml) applies the [QuietScroll changes](quietscroll) to a pinned revision. The [versioned bundle](https://github.com/RealJabran/quietscroll-patches/tree/morphe-bundles/v0.4.0) includes the [GPLv3 license](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.4.0/LICENSE), [section 7 notices](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.4.0/NOTICE), patch index and checksum.
 
 This repository distributes an unsigned development patch bundle. Keep APKs, signing keys, access tokens and device logs private.

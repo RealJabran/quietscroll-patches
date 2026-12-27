@@ -2,6 +2,20 @@
 
 [← QuietScroll](../README.md) · [Setup](MANAGER.md)
 
+## For You region
+
+On global 48.3.3 include **QuietScroll For You region** in Manager. The feature is off until you choose a country. Open **Settings and privacy → QuietScroll → For You region**, choose **United States** and pull down to refresh For You. Return to the picker to check its status for this app session.
+
+| Status | Meaning |
+| --- | --- |
+| Waiting for a new feed request | The app may still be showing cached posts. |
+| Applied to a feed request | At least one existing country field was set on a matching request. TikTok may ignore it. |
+| No matching region fields | The matching request supplied no recognized country fields to change. |
+
+Choosing a recommendation country clears the local inclusion list and strict mode, so you can judge the results without hiding posts. Existing country exclusions and keyword rules still apply. **Use TikTok default** switches off the request preference. **Feed countries → Worldwide** separately removes the local inclusion filter.
+
+QuietScroll limits this feature to the For You timeline. It leaves other feeds, login, store, carrier, network address and device settings alone. It stores your selection on the device, shared by accounts in this installation. It sends no request of its own. [TikTok describes how it ranks recommendations](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content), including watch behavior and location. No country selection guarantees a particular feed.
+
 ## Editions and countries
 
 Use the same .mpp with each supported original APK separately. Global uses com.zhiliaoapp.musically 48.3.3. Lite uses com.zhiliaoapp.musically.go 47.8.2 and a smaller patch set. Trill (com.ss.android.ugc.trill), Douyin and other releases are untested and excluded.

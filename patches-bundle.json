@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "created_at": "2026-12-27T05:56:44Z",
-  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/0d9e89ce301dbf7dce1d57fdac83c292974c493e/v0.3.0/QuietScroll-0.3.0.mpp",
-  "description": "Sign-in compatibility for QuietScroll Test, an updated settings home, and searchable feed countries. Repatch the original global 48.3.3 APK with the same package ID and signing key. Select QuietScroll test copy and allow its two sign-in dependencies. No account region change. Sign-in on real devices remains unverified."
+  "version": "0.4.0",
+  "created_at": "2026-12-27T06:30:14Z",
+  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/739147931a8b9a77e4805e2120bc42cf2971ec30/v0.4.0/QuietScroll-0.4.0.mpp",
+  "description": "Restore Home or reset QuietScroll to recommended defaults with ad filters. On global 48.3.3 try For You region to request a country preference for new recommendations. TikTok decides which posts appear. Repatch the original APK with your existing package ID and signing key."
 }
