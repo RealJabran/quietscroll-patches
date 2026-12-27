@@ -35,7 +35,16 @@ public class QuietScrollUiTest {
         View v=find(parent,label);
         assertNotNull("Missing "+label,v);
         while(!v.isClickable())v=(View)v.getParent();
-        assertTrue(v.performClick());
+        // A CompoundButton with only an OnCheckedChangeListener toggles while
+        // performClick() returns false. Check the control's actual state instead.
+        if(v instanceof CompoundButton){
+            CompoundButton toggle=(CompoundButton)v;
+            boolean before=toggle.isChecked();
+            toggle.performClick();
+            assertNotEquals(label,before,toggle.isChecked());
+        } else {
+            assertTrue(label,v.performClick());
+        }
         Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
     @Test public void countriesPersistOnTapAndChangeTheNextBatch() throws Exception {

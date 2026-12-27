@@ -37,7 +37,7 @@ for file in kt.rglob('*.kt'):
         if not end: raise ValueError(file)
         s=s[:m.start()]+m['decl']+') {}\n'+s[m.end()+end.end():]
         found.add(name)
-    s=s.replace("made with Morphe's Clone app patch", "including QuietScroll Test").replace("unless Clone app renamed the package", "on the original package")
+    s=s.replace("made with Morphe's Clone app patch", "including QuietScroll Test").replace("unless Clone app renamed the ", "on the original ")
     # Preserve attribution, URLs, Java symbols and preference keys.
     s=s.replace('Hushfeed settings','QuietScroll settings').replace('"Hushfeed"','"QuietScroll"')
     write(file,s)
