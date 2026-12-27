@@ -37,6 +37,7 @@ for file in kt.rglob('*.kt'):
         if not end: raise ValueError(file)
         s=s[:m.start()]+m['decl']+') {}\n'+s[m.end()+end.end():]
         found.add(name)
+    s=s.replace("made with Morphe's Clone app patch", "including QuietScroll Test").replace("unless Clone app renamed the package", "on the original package")
     # Preserve attribution, URLs, Java symbols and preference keys.
     s=s.replace('Hushfeed settings','QuietScroll settings').replace('"Hushfeed"','"QuietScroll"')
     write(file,s)
@@ -53,3 +54,25 @@ assert not excluded-found
 if (HERE/'integrate.py').exists():
     import runpy
     runpy.run_path(str(HERE/'integrate.py'),init_globals=dict(root=root, java=java, edit=edit, HERE=HERE, kt=kt))
+
+# Resolve Robolectric's signed-off Gradle module metadata directly. Processing
+# its legacy Maven POM first requests an unpinned, older BOM before Gradle
+# can select the reviewed 1.87 platform. Keep strict artifact verification.
+with (root/'settings.gradle.kts').open('a') as settings:
+    settings.write('''
+dependencyResolutionManagement.repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "QuietScrollTestModules"
+                url = uri("https://repo.maven.apache.org/maven2/")
+                metadataSources { gradleMetadata() }
+            }
+        }
+        filter {
+            includeVersion("org.robolectric", "robolectric", "4.17")
+            includeVersion("org.robolectric", "shadows-framework", "4.17")
+        }
+    }
+}
+''')

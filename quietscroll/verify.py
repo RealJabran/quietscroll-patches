@@ -10,6 +10,8 @@ names={x['name'] for x in items}
 expected=set(json.loads(Path('quietscroll/catalog.json').read_text()))
 expected.update(["QuietScroll country preferences", "QuietScroll test copy"])
 clone, = [x for x in items if x["name"]=="QuietScroll test copy"]
+assert set(clone["dependencies"]) == {"Fix Google login", "Run beside the store app"}
+assert not any("hushfeed" in x["description"].lower() for x in items)
 assert set(clone["compatiblePackages"]) == {"com.zhiliaoapp.musically"}
 assert any(o["key"]=="packageName" and o["default"]=="app.quietscroll.tiktok" for o in clone["options"])
 assert not clone.get("use", False) and not clone.get("default", False)
