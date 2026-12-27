@@ -27,7 +27,7 @@ with zipfile.ZipFile(bundle) as z:
     assert 'classes.dex' in z.namelist()
     assert 'QuietScroll' in z.read('META-INF/MANIFEST.MF').decode()
     assert not any(n.endswith('.apk') for n in z.namelist())
-file=out/'QuietScroll-0.2.0.mpp'
+file=out/'QuietScroll-0.3.0.mpp'
 shutil.copy(bundle,file)
 for p in [catalog,base/'NOTICE',base/'LICENSE',Path('README.md')]:shutil.copy(p,out/p.name)
 (out/'SHA256SUMS').write_text(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n')

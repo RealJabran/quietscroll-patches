@@ -12,7 +12,7 @@ import java.util.Locale
 @Suppress("unused")
 val quietScrollCountryPatch = patch(
     name = "QuietScroll country preferences",
-    description = "Choose Worldwide or select countries by post metadata. Does not alter your account country. Available in QuietScroll Studio.",
+    description = "Choose feed countries on first launch or in QuietScroll. Filters new posts by their region. Your TikTok account country stays the same.",
     default = true,
 ) {
     category("Feed")

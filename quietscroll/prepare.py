@@ -15,7 +15,7 @@ def edit(p,old,new):
     p.write_text(src.replace(old,new))
 def write(p,s):
     p.write_text(s)
-edit(root/'gradle.properties','version = 0.90.0','version = 0.2.0')
+edit(root/'gradle.properties','version = 0.90.0','version = 0.3.0')
 gradle=root/'patches/build.gradle.kts'
 src=gradle.read_text().replace('https://github.com/SysAdminDoc/hushfeed','https://github.com/RealJabran/quietscroll-patches')
 src=src.replace('name = "Hushfeed"','name = "QuietScroll"').replace('author = "SysAdminDoc"','author = "RealJabran and Hushfeed contributors"')

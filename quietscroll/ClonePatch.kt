@@ -8,6 +8,8 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tiktok.misc.branding.renameApp
+import app.morphe.patches.tiktok.misc.branding.runBesideStoreAppPatch
+import app.morphe.patches.tiktok.misc.login.fixgoogle.fixGoogleLoginPatch
 import app.morphe.util.releaseResourceTable
 import org.w3c.dom.Document
 import org.w3c.dom.Element
@@ -25,6 +27,7 @@ val quietScrollClonePatch = patch(
     default = false,
 ) {
     category("Interface")
+    dependsOn(runBesideStoreAppPatch, fixGoogleLoginPatch)
     compatibleWith(*AppCompatibilities.tiktok())
     // Manager uses the packageName key and its non-null default to identify a clone.
     val chosenId by stringOption(

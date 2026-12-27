@@ -34,9 +34,7 @@ public final class Desk {
     private void info(String t,String m){new AlertDialog.Builder(a).setTitle(t).setMessage(m).setPositiveButton("Done",null).show();}
     private void menu(String title,String[] names,Consumer<Integer> action){
         if(!live())return;
-        new AlertDialog.Builder(a).setTitle(title).setItems(names,(dialog,i)->{
-            if(live())action.accept(i);
-        }).setNegativeButton("Close",null).show();
+        StudioUI.menu(a,title,names,i->{if(live())action.accept(i);});
     }
     private void confirm(String text,Runnable action){
         new AlertDialog.Builder(a).setMessage(text).setNegativeButton("Cancel",null)
@@ -65,7 +63,7 @@ public final class Desk {
         menu("QuietScroll Studio · "+prefs.getString("mode","Personal"),new String[]{
             "Switch profile","Smart filters and preview","Recently hidden · "+Quiet.skipped().size(),
             "Research notebook","Study loop","Weekly recap","Storage planner","Layout preview",
-            "Patch availability","Pause Studio and clear recent items","Reset this profile’s rules","Edition and post countries"},i->{
+            "Patch availability","Pause Studio and clear recent items","Reset this profile’s rules","Feed countries"},i->{
             switch(i){
                 case 11:countries();break;
                 case 0:menu("Local profile",Rules.PROFILES,n->{prefs.edit().putString("mode",Rules.PROFILES[n]).apply();open(a);});break;
@@ -88,35 +86,8 @@ public final class Desk {
         });
     }
     private void countries(){
-        String edition=Countries.edition(a);
-        if(Countries.bundled(a).isEmpty()){info(edition,"Include QuietScroll country preferences in Morphe to choose post countries.");return;}
-        String current=Countries.choice(a);
-        menu(edition+" · "+current,new String[]{"Worldwide · use base filters","United States","Pakistan","United Kingdom","United Arab Emirates","Saudi Arabia","Choose a country","Multiple countries","Restore bundle preference"},i->{
-            if(i<=5){saveCountries(new String[]{"WORLD","US","PK","GB","AE","SA"}[i]);return;}
-            if(i==8){saveCountries(Countries.bundled(a));return;}
-            if(i==6){
-                List<String> names=new ArrayList<>();
-                for(String c:Locale.getISOCountries()) names.add(new Locale("",c).getDisplayCountry()+" · "+c);
-                Collections.sort(names);
-                menu("Post country",names.toArray(new String[0]),j->{String n=names.get(j);saveCountries(n.substring(n.length()-2));});return;
-            }
-            form("Choose countries","Enter ISO codes separated by commas. This filter operates on post metadata only.",new String[]{"US,GB,PK"},new String[]{current.equals("WORLD")?"":current},"Review",v->{
-                Set<String> valid=new HashSet<>(Arrays.asList(Locale.getISOCountries()));
-                Set<String> result=new LinkedHashSet<>();
-                for(String c:v[0].toUpperCase(Locale.ROOT).split(",",-1)){
-                    if(!valid.contains(c.trim()))throw new IllegalArgumentException("Invalid country code.");
-                    result.add(c.trim());
-                }
-                if(result.size()>50)throw new IllegalArgumentException("Choose at most 50 countries.");
-                saveCountries(String.join(",",result));
-            });
-        });
-    }
-    private void saveCountries(String codes){
-        confirm("Use "+codes+" on this installation? Restart TikTok after saving. Posts with unknown country remain visible. Base country exclusions still apply. This cannot request new posts from another country or change account eligibility.",()->{
-            a.getSharedPreferences("quietscroll_market",0).edit().putString("country",codes).apply();
-            toast("Saved. Restart TikTok to apply.");
-        });
+        if(!StudioUI.available(a)){info("Feed countries","Include QuietScroll country preferences in Morphe to choose countries.");return;}
+        StudioUI.regions(a,false);
     }
     private void filters(){
         if(!SettingsStatus.feedFilterEnabled){info("Feed filter needed","Include Feed filter in Morphe to use Studio rules.");return;}
@@ -128,16 +99,13 @@ public final class Desk {
             "Undo last rule edit"},i->{
             switch(i){
                 case 0:prefs.edit().putBoolean("enabled",!on).putBoolean(prefix+"preview",true).apply();Quiet.clear();filters();break;
-                case 1:form("Preview rules","One per line. Use a word, #tag, @handle or sound:title. Matches use the latest 20 eligible candidates in memory.",
-                    new String[]{"Topics or handles"},new String[]{prefs.getString(prefix+"rules","")},"Preview",d->{
+                case 1:form("Edit rules","One per line. Use a word, #tag, @handle or sound:title. Matches use the latest 20 eligible candidates in memory.",
+                    new String[]{"Topics or handles"},new String[]{prefs.getString(prefix+"rules","")},"Done",d->{
                     List<String> parsed=Rules.parse(d[0]);
                     List<String> rules=Rules.active(d[0],Quiet.timed(prefs),System.currentTimeMillis());
-                    new AlertDialog.Builder(a).setTitle("Recent feed sample").setMessage(Rules.preview(Quiet.sample(),rules,variety))
-                        .setNegativeButton("Discard",null).setPositiveButton("Save in preview",(z,j)->{
-                            if(!live())return;
-                            prefs.edit().putString(prefix+"backup",prefs.getString(prefix+"rules",""))
-                                .putString(prefix+"rules",String.join("\n",parsed)).putBoolean(prefix+"preview",true).apply();filters();
-                        }).show();
+                    prefs.edit().putString(prefix+"backup",prefs.getString(prefix+"rules",""))
+                        .putString(prefix+"rules",String.join("\n",parsed)).apply();
+                    info(test?"Preview only":on?"Rules updated":"Filtering is off", Rules.preview(Quiet.sample(),rules,variety));
                 });break;
                 case 2:form("Temporary mute","Use one caption phrase, #tag, @handle or sound:title.",new String[]{"Rule"},new String[]{""},"Duration",d->{
                     List<String> rules=Rules.parse(d[0]);
@@ -153,7 +121,7 @@ public final class Desk {
                     menu("Tap to unmute",labels.toArray(new String[0]),j->{prefs.edit().remove(prefix+"until/"+keys.get(j)).apply();filters();});break;
                 case 4:if(!on){toast("Enable sampling first.");break;}
                     prefs.edit().putBoolean(prefix+"preview",!test).apply();filters();break;
-                case 5:prefs.edit().putBoolean(prefix+"variety",!variety).putBoolean(prefix+"preview",true).apply();
+                case 5:prefs.edit().putBoolean(prefix+"variety",!variety).apply();
                     toast("Variety limits the fourth matching creator or sound among the last 20 candidates.");filters();break;
                 case 6:if(!prefs.contains(prefix+"backup")){toast("No rule backup yet.");break;}
                     prefs.edit().putString(prefix+"rules",prefs.getString(prefix+"backup","")).remove(prefix+"backup").putBoolean(prefix+"preview",true).apply();filters();break;
@@ -213,7 +181,7 @@ public final class Desk {
         String current=Rules.validId(Quiet.current)?Quiet.current:"";
         form("Private note","Check the last playing video ID or paste a full TikTok video URL. Notes stay on this phone until you export or delete them.",
                 new String[]{"Video URL or ID","Minute:second","Tags","Note"},
-                new String[]{old.optString("id",current),Rules.time(old.optLong("ms",Quiet.position)),old.optString("tag"),old.optString("note")},"Save",x->{
+                new String[]{old.optString("id",current),Rules.time(old.optLong("ms",Quiet.position)),old.optString("tag"),old.optString("note")},"Done",x->{
             String id=x[0].replaceFirst("^https://(?:www\\.|m\\.)?tiktok\\.com/(?:@[^/]+|share)/video/","").split("[/?#]",-1)[0];
             long time=Rules.seconds(x[1]);
             if(!Rules.validId(id)||time<0||x[3].isEmpty()||x[3].length()>600||x[2].length()>80)
@@ -273,22 +241,22 @@ public final class Desk {
         size.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             public void onProgressChanged(SeekBar bar,int value,boolean user){sample.setTextSize(value+12);touch.setTextSize(value>=6?19:16);label.setText((value+12)+" sp  ·  "+(value>=6?"larger touch areas":"standard touch areas"));}
             public void onStartTrackingTouch(SeekBar bar){}
-            public void onStopTrackingTouch(SeekBar bar){}
+            public void onStopTrackingTouch(SeekBar bar){
+                if(!live())return;
+                Settings.FEED_DESCRIPTION_TEXT_SIZE.save(bar.getProgress()+12);
+                Settings.TOUCH_TARGET_SCALE.save(bar.getProgress()>=6?"1.2":"1");
+            }
         });
         size.setProgress(2);size.setProgress(initial==0?4:Math.min(14,Math.max(0,initial-12)));
-        new AlertDialog.Builder(a).setTitle("Feed layout preview").setView(panel).setNegativeButton("Cancel",null)
-            .setPositiveButton("Apply",(d,i)->{if(live()){
-                Settings.FEED_DESCRIPTION_TEXT_SIZE.save(size.getProgress()+12);
-                Settings.TOUCH_TARGET_SCALE.save(size.getProgress()>=6?"1.2":"1");toast("Saved. Reopen the feed to check the layout.");
-            }}).show();
+        new AlertDialog.Builder(a).setTitle("Feed layout").setView(panel).setPositiveButton("Close",null).show();
     }
     private void status(){
         String[] labels={"Feed filters","Overlay controls","Feed text","Double tap","Long press","Playback speed","Advanced saving","Subtitle tools"};
         boolean[] states={SettingsStatus.feedFilterEnabled,SettingsStatus.videoOverlaysEnabled,SettingsStatus.feedTextSizeEnabled,SettingsStatus.doubleTapEnabled,
             SettingsStatus.longPressEnabled,SettingsStatus.playbackSpeedEnabled,SettingsStatus.advancedDownloadsEnabled,SettingsStatus.subtitleToolsEnabled};
-        StringBuilder b=new StringBuilder(Countries.edition(a)+" · Studio 0.2.0\n");
+        StringBuilder b=new StringBuilder(Countries.edition(a)+" · Studio 0.3.0\n");
         for(int i=0;i<labels.length;i++)b.append("\n").append(labels[i]).append(states[i]?"  · included":"  · unavailable");
         b.append("\nPlayback clock  · ").append(Quiet.seenTick?"observed":"not observed");
-        info("Patch availability",b+"\n\nInclusion alone does not verify runtime compatibility. Based on Hushfeed by SysAdminDoc and contributors.");
+        info("Patch availability",b+"\n\nInclusion alone does not verify runtime compatibility.");
     }
 }

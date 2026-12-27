@@ -34,7 +34,8 @@ jobs:
           python3 quietscroll/prepare.py
           if test -f quietscroll/RuleTest.java; then
             mkdir -p /tmp/qstest
-            javac --release 11 -d /tmp/qstest quietscroll/Rules.java quietscroll/RuleTest.java
+            javac --release 11 -d /tmp/qstest quietscroll/Rules.java quietscroll/RuleTest.java quietscroll/Markets.java quietscroll/MarketTest.java
+            java -ea -cp /tmp/qstest app.morphe.extension.tiktok.quietscroll.MarketTest
             java -ea -cp /tmp/qstest app.morphe.extension.tiktok.quietscroll.RuleTest
           fi
       - name: Compile Android and index the actual bundle
