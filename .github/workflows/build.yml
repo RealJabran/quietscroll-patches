@@ -43,7 +43,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          ./gradlew :patches:generatePatchesList :patches:buildAndroid --no-daemon --max-workers=3 --console=plain
+          ./gradlew :extensions:tiktok:testDebugUnitTest --tests "*QuietScrollUiTest" :patches:generatePatchesList :patches:buildAndroid --no-daemon --max-workers=3 --console=plain
       - name: Check catalog and package private test files
         run: python3 quietscroll/verify.py
       - uses: actions/upload-artifact@v7

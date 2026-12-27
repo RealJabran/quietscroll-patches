@@ -40,3 +40,7 @@ shutil.copy(HERE/'ClonePatch.kt',target/'ClonePatch.kt')
 import runpy
 for step in ('region','interface'):
     runpy.run_path(str(HERE/(step+'.py')), init_globals=dict(java=java, kt=kt, root=root, edit=edit))
+
+test=root/'extensions/tiktok/src/test/java/app/morphe/extension/tiktok/quietscroll'
+test.mkdir(parents=True,exist_ok=True)
+shutil.copy(HERE.parent/'tests/QuietScrollUiTest.java',test/'QuietScrollUiTest.java')

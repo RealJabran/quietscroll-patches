@@ -76,7 +76,7 @@ p.write_text(s[:s.index('        dialog.getButton(AlertDialog.BUTTON_POSITIVE).s
 def brand(m):
     s=m[0]
     if any(x in s for x in ['://','github.com','GPL','Copyright','NOTICE','SysAdminDoc','(?m)','/hushfeed']):return s
-    return re.sub(r'(?<![\w./])(?:Hush[Ff]eed|HUSHFEED)(?![\w./-])','QuietScroll',s)
+    return re.sub(r'(?<![\w.])(?:Hush[Ff]eed|HUSHFEED)(?!\w|\.\w)','QuietScroll',s)
 for base, pattern in [(kt,'*.kt'),(root/'extensions','*.java')]:
     for f in base.rglob(pattern):
         if '/src/main/' not in f.as_posix() or f.stem in ('LicenseNotice','LicensesPreference','ReleaseNotesData'): continue

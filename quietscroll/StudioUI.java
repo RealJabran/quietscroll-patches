@@ -116,7 +116,8 @@ public final class StudioUI {
     }
     private StudioUI(Activity host,String title,String note){
         a=host;
-        boolean dark=SettingsUi.isDarkContext(host);
+        SettingsUi.syncDarkMode(host);
+        boolean dark=SettingsUi.isDarkMode();
         bg=dark?0xff101d22:0xfff1f6f5; surface=dark?0xff1b2c31:0xffffffff;
         ink=dark?0xffedf9f6:0xff112d32;muted=dark?0xffafc8c5:0xff476467;
         accent=dark?MINT:0xff00624c;soft=dark?0xff23473e:0xffd7f4e6;
@@ -202,6 +203,7 @@ public final class StudioUI {
         final Activity a;
         final ArrayList<String> codes=new ArrayList<>(Arrays.asList(Locale.getISOCountries()));
         boolean multi;
+        int visible=25;
         TextView summary;
         EditText query;
         LinearLayout results;
@@ -221,6 +223,13 @@ public final class StudioUI {
             toggle("Hide posts without a country",p.getBoolean("strict",false),
                 on->p.edit().putBoolean("strict",on).apply());
             ui.row(rows,"Worldwide","Clear country selection","◎",()->select(Markets.WORLD));
+            if(!Markets.WORLD.equals(Countries.bundled(a))){
+                ui.row(rows,"Use patch preset",Markets.summary(Countries.bundled(a)),"↺",()->{
+                    current=Countries.bundled(a);
+                    p.edit().putString("country",current).apply();
+                    dialogDone();
+                });
+            }
             query=new EditText(a);query.setHint("Search by name or code");query.setSingleLine(true);
             query.setTextSize(16);query.setTextColor(ui.ink);query.setHintTextColor(ui.muted);
             query.setPadding(ui.dp(12),0,ui.dp(10),0);query.setMinHeight(ui.dp(50));
@@ -261,9 +270,11 @@ public final class StudioUI {
             page(matches,0);
         }
         void page(List<String> matches,int start){
-            int end=Math.min(matches.size(),start+25);
+            int end=Math.min(matches.size(),start==0?visible:start+25);
+            visible=Math.max(visible,end);
+            Set<String> chosen=Markets.parse(current);
             for(int i=start;i<end;i++){
-                String c=matches.get(i);boolean checked=Markets.parse(current).contains(c);
+                String c=matches.get(i);boolean checked=chosen.contains(c);
                 ui.row(results,Markets.name(c),checked?"Selected":"",checked?"✓":c,()->select(c));
             }
             if(end<matches.size()){
