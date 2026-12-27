@@ -12,6 +12,13 @@ expected.update(["QuietScroll For You region", "QuietScroll country preferences"
 region, = [x for x in items if x["name"]=="QuietScroll For You region"]
 assert set(region["compatiblePackages"])=={"com.zhiliaoapp.musically"} and region["use"]
 assert "Settings" in region["dependencies"]
+# Keep Manager's default switches in sync with the in-app reset.
+for key in ('remove_ads','hide_creator_commission','skip_splash_ad','hide_homepage_coin',
+            'hide_profile_rewards_shortcut','hide_comment_eggs','hide_paid_partnership',
+            'hide_promotional_music','live_feed_filter','live_hide_sponsored','hide_promote_offers',
+            'hide_search_rewards','settings_category_grid','morphe_sanitize_sharing_links'):
+    defaults=[o['default'] for x in items for o in (x.get('options') or []) if o['key']==key]
+    assert defaults and all(v is True for v in defaults),(key,defaults)
 clone, = [x for x in items if x["name"]=="QuietScroll test copy"]
 assert set(clone["dependencies"]) == {"Fix Google login", "Run beside the store app"}
 assert not any("hushfeed" in x["description"].lower() for x in items)
