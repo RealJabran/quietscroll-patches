@@ -57,3 +57,4 @@ shutil.copy(HERE/'CountryPatch.kt',target/'CountryPatch.kt')
 shutil.copy(HERE/'Countries.java',folder/'Countries.java')
 edit(java/'feedfilter/RegionFilter.java','only = countries(Settings.REGION_ONLY_FROM.get());',
     'only = countries(app.morphe.extension.tiktok.quietscroll.Countries.selected(Settings.REGION_ONLY_FROM.get()));')
+shutil.copy(HERE/'ClonePatch.kt',target/'ClonePatch.kt')

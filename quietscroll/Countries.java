@@ -31,6 +31,10 @@ public final class Countries {
         String p=context.getPackageName();
         if("com.zhiliaoapp.musically".equals(p))return "Global · 48.3.3";
         if("com.zhiliaoapp.musically.go".equals(p))return "Lite · 47.8.2";
+        try (BufferedReader input = new BufferedReader(new InputStreamReader(
+            context.getAssets().open("quietscroll-copy.txt"), StandardCharsets.UTF_8))) {
+            if(p.equals(input.readLine())) return "Global · 48.3.3 · Test copy · "+p;
+        } catch(IOException ignored) {}
         return "Unrecognized package";
     }
 }

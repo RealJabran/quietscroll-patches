@@ -6,9 +6,13 @@ base=Path('engine')
 catalog=base/'patches-list.json'
 items=json.loads(catalog.read_text())['patches']
 names={x['name'] for x in items}
-# QuietScroll owns one additional patch that spans both supported packages.
+# The country selector spans both targets. The clone is for global only.
 expected=set(json.loads(Path('quietscroll/catalog.json').read_text()))
-expected.add("QuietScroll country preferences")
+expected.update(["QuietScroll country preferences", "QuietScroll test copy"])
+clone, = [x for x in items if x["name"]=="QuietScroll test copy"]
+assert set(clone["compatiblePackages"]) == {"com.zhiliaoapp.musically"}
+assert any(o["key"]=="packageName" and o["default"]=="app.quietscroll.tiktok" for o in clone["options"])
+assert not clone.get("use", False) and not clone.get("default", False)
 print('Expected',len(expected),'present',len(names),'missing',sorted(expected-names),'unexpected', sorted(names-expected))
 assert names==expected and len(items)==len(expected)
 for x in items:
@@ -23,7 +27,7 @@ with zipfile.ZipFile(bundle) as z:
     assert 'classes.dex' in z.namelist()
     assert 'QuietScroll' in z.read('META-INF/MANIFEST.MF').decode()
     assert not any(n.endswith('.apk') for n in z.namelist())
-file=out/'QuietScroll-0.1.0.mpp'
+file=out/'QuietScroll-0.2.0.mpp'
 shutil.copy(bundle,file)
 for p in [catalog,base/'NOTICE',base/'LICENSE',Path('README.md')]:shutil.copy(p,out/p.name)
 (out/'SHA256SUMS').write_text(hashlib.sha256(file.read_bytes()).hexdigest()+'  '+file.name+'\n')
