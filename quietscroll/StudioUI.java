@@ -112,6 +112,20 @@ public final class StudioUI {
             button(market,()->pick(c));
             LinearLayout.LayoutParams params=weight();params.setMarginStart(px(c,10));actions.addView(market,params);
         }
+        LinearLayout tools=new LinearLayout(c);
+        tools.setOrientation(LinearLayout.HORIZONTAL);
+        card.addView(tools,gap(c,9));
+        if(ForYou.available(c)){
+            TextView region=label(c,"For You region",14,Color.WHITE,true);
+            region.setGravity(Gravity.CENTER);region.setMinHeight(px(c,48));
+            region.setBackground(panel(c,14,0x30ffffff));
+            button(region,()->recommendations(activity(c)));
+            LinearLayout.LayoutParams params=weight();params.setMarginEnd(px(c,10));tools.addView(region,params);
+        }
+        TextView reset=label(c,"Reset settings",14,Color.WHITE,true);
+        reset.setGravity(Gravity.CENTER);reset.setMinHeight(px(c,48));
+        reset.setBackground(panel(c,14,0x30ffffff));
+        button(reset,()->Recovery.show(activity(c)));tools.addView(reset,weight());
         return outer;
     }
     private StudioUI(Activity host,String title,String note){
@@ -190,13 +204,27 @@ public final class StudioUI {
             "Filter new posts by country on this device. Your TikTok account region stays the same."
             +(blocked.isEmpty()?"":" Country exclusions still apply."));
         LinearLayout rows=ui.scroll();
-        new Picker(ui,p,rows).build();
+        if(ForYou.available(a)){
+            ui.row(rows,"For You region",ForYou.status(a),"◎",()->{
+                ui.dialog.dismiss();
+                recommendations(a);
+            });
+        }
+        new Picker(ui,p,rows,false).build();
         ui.dialog.setOnDismissListener(d->{
             if(!a.isChangingConfigurations())p.edit().putBoolean("welcome",true).apply();
         });
         ui.show();
     }
+    public static void recommendations(Activity a){
+        if(a==null||a.isFinishing()||a.isDestroyed()||!ForYou.available(a))return;
+        StudioUI ui=new StudioUI(a,"For You region",
+            "Ask TikTok for recommendations from one country. This clears the local country selection. TikTok may still show other countries. Your account and phone region stay unchanged.");
+        new Picker(ui,Countries.local(a),ui.scroll(),true).build();
+        ui.show();
+    }
     private static final class Picker {
+        final boolean recommend;
         final StudioUI ui;
         final SharedPreferences p;
         final LinearLayout rows;
@@ -208,9 +236,10 @@ public final class StudioUI {
         EditText query;
         LinearLayout results;
         String current;
-        Picker(StudioUI ui,SharedPreferences p,LinearLayout rows){
+        Picker(StudioUI ui,SharedPreferences p,LinearLayout rows,boolean recommend){
             this.ui=ui;this.p=p;this.rows=rows;a=ui.a;
-            current=Countries.choice(a);multi=Markets.parse(current).size()>1;
+            this.recommend=recommend;
+            current=recommend?ForYou.choice(a):Countries.choice(a);multi=Markets.parse(current).size()>1;
         }
         void build(){
             codes.sort(Comparator.comparing(Markets::name));
@@ -219,6 +248,9 @@ public final class StudioUI {
             }
             summary=label(a,"",16,ui.accent,true);summary.setPadding(ui.dp(12),ui.dp(10),ui.dp(12),ui.dp(10));
             summary.setBackground(panel(a,12,ui.soft));rows.addView(summary,gap(a,6));
+            if(recommend){
+                ui.row(rows,"Use TikTok default","Turn off the recommendation preference","↺",()->select(""));
+            } else {
             toggle("Choose several countries",multi,on->multi=on);
             toggle("Hide posts without a country",p.getBoolean("strict",false),
                 on->p.edit().putBoolean("strict",on).apply());
@@ -229,6 +261,7 @@ public final class StudioUI {
                     p.edit().putString("country",current).apply();
                     dialogDone();
                 });
+            }
             }
             query=new EditText(a);query.setHint("Search by name or code");query.setSingleLine(true);
             query.setTextSize(16);query.setTextColor(ui.ink);query.setHintTextColor(ui.muted);
@@ -248,6 +281,13 @@ public final class StudioUI {
             v.setOnCheckedChangeListener((b,on)->change.accept(on));rows.addView(v,FULL,FIT);
         }
         void select(String c){
+            if(recommend){
+                ForYou.choose(a,c);
+                ui.dialog.dismiss();
+                String text=c.isEmpty()?"TikTok default":Markets.name(c);
+                Toast.makeText(a,text+" · Refresh For You",Toast.LENGTH_SHORT).show();
+                return;
+            }
             try{current=Markets.select(current,c,multi);}
             catch(IllegalArgumentException invalid){Toast.makeText(a,invalid.getMessage(),Toast.LENGTH_SHORT).show();return;}
             p.edit().putString("country",current).putBoolean("welcome",true).apply();
@@ -260,7 +300,7 @@ public final class StudioUI {
         }
         void render(){
             Set<String> selected=Markets.parse(current);
-            summary.setText(selected.size()<2?Markets.summary(current):String.join(" · ",selected));
+            summary.setText(recommend?ForYou.status(a):selected.size()<2?Markets.summary(current):String.join(" · ",selected));
             summary.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             results.removeAllViews();
             String q=query.getText().toString().trim();

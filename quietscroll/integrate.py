@@ -3,7 +3,7 @@ from pathlib import Path
 import shutil
 folder=java/'quietscroll'
 folder.mkdir(exist_ok=True)
-for name in ("Rules","Quiet","Desk","StudioUI","Markets"):
+for name in ("Rules","Quiet","Desk","StudioUI","Markets","Recovery","ForYou"):
     file=HERE/(name+'.java')
     if file.exists():shutil.copy(file,folder/file.name)
 edit(java/'feedfilter/FeedItemsFilter.java',
@@ -37,8 +37,9 @@ target.mkdir(exist_ok=True)
 shutil.copy(HERE/'CountryPatch.kt',target/'CountryPatch.kt')
 shutil.copy(HERE/'Countries.java',folder/'Countries.java')
 shutil.copy(HERE/'ClonePatch.kt',target/'ClonePatch.kt')
+shutil.copy(HERE/'ForYouPatch.kt',target/'ForYouPatch.kt')
 import runpy
-for step in ('region','interface'):
+for step in ('region','interface','recovery'):
     runpy.run_path(str(HERE/(step+'.py')), init_globals=dict(java=java, kt=kt, root=root, edit=edit))
 
 test=root/'extensions/tiktok/src/test/java/app/morphe/extension/tiktok/quietscroll'

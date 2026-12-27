@@ -254,7 +254,7 @@ public final class Desk {
         String[] labels={"Feed filters","Overlay controls","Feed text","Double tap","Long press","Playback speed","Advanced saving","Subtitle tools"};
         boolean[] states={SettingsStatus.feedFilterEnabled,SettingsStatus.videoOverlaysEnabled,SettingsStatus.feedTextSizeEnabled,SettingsStatus.doubleTapEnabled,
             SettingsStatus.longPressEnabled,SettingsStatus.playbackSpeedEnabled,SettingsStatus.advancedDownloadsEnabled,SettingsStatus.subtitleToolsEnabled};
-        StringBuilder b=new StringBuilder(Countries.edition(a)+" · Studio 0.3.0\n");
+        StringBuilder b=new StringBuilder(Countries.edition(a)+" · Studio 0.4.0\n");
         for(int i=0;i<labels.length;i++)b.append("\n").append(labels[i]).append(states[i]?"  · included":"  · unavailable");
         b.append("\nPlayback clock  · ").append(Quiet.seenTick?"observed":"not observed");
         info("Patch availability",b+"\n\nInclusion alone does not verify runtime compatibility.");
