@@ -1,8 +1,8 @@
 # Patch catalog
 
-[← QuietScroll](../README.md) · [Android setup](MANAGER.md) · [Full patch descriptions and options](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.2.0/patches-list.json)
+[← QuietScroll](../README.md) · [Android setup](MANAGER.md) · [Full patch descriptions and options](https://github.com/RealJabran/quietscroll-patches/blob/morphe-bundles/v0.3.0/patches-list.json)
 
-All 134 entries target global TikTok 48.3.3. The default selection includes 124. Selecting a patch adds it to the APK. Individual settings in the app may still be off.
+All 136 entries target global TikTok 48.3.3. The default selection includes 126. Selecting a patch adds it to the APK. Individual settings in the app may still be off.
 
 [Comments](#comments) · [Downloads](#downloads) · [Feed](#feed) · [Inbox](#inbox) · [Interaction](#interaction) · [Interface](#interface) · [Performance](#performance) · [Playback](#playback) · [Privacy](#privacy) · [Search](#search) · [Settings](#settings)
 
@@ -217,8 +217,10 @@ Always show publish date · Block contact list access · Block installed app sca
 | --- | --- | --- |
 | Diagnostic tools | Default | Yes |
 | Feed tab navigation | Default | Yes |
+| Fix Google login | Default | — |
 | Keep the Favorites tab | Default | — |
 | Keep the app language | Default | — |
+| Run beside the store app | Default | — |
 | Settings | Default | Yes |
 
 [Back to catalog](#patch-catalog)

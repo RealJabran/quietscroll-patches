@@ -1,5 +1,14 @@
 # QuietScroll releases
 
+## 0.3.0 · 27 December 2026
+
+[Download patch bundle](https://raw.githubusercontent.com/RealJabran/quietscroll-patches/0d9e89ce301dbf7dce1d57fdac83c292974c493e/v0.3.0/QuietScroll-0.3.0.mpp) · [Build and tests](https://github.com/RealJabran/quietscroll-patches/actions/runs/52065007441) · [Source verification](https://github.com/RealJabran/quietscroll-patches/actions/runs/52065637782)
+
+- **QuietScroll test copy** now includes **Run beside the store app** and **Fix Google login**. Rebuild from the original APK. Use the same installation ID and signing key. A server-side attempt limit still requires waiting.
+- Added a QuietScroll header, direct Studio and country buttons, a category grid and a Studio menu grouped by task. Kept upstream credits under Licenses.
+- Country choices apply to upcoming feed batches. Pick one or more countries by name, control posts with no region and use Worldwide to remove the selection. A first-launch picker is included on the global edition.
+- Tab selections, checklists and layout adjustments persist on change. Restart-only controls say that the change is saved.
+
 ## Public Manager source · 27 December 2026
 
 QuietScroll now supports anonymous updates from the [public repository](https://github.com/RealJabran/quietscroll-patches). Existing remote users can keep their source. The 0.2.0 bundle is unchanged.

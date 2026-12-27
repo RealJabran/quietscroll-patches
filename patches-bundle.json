@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "created_at": "2026-12-27T04:51:22Z",
-  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/433714cb516f93caf6d355978a1c2e74caf4d24f/v0.2.0/QuietScroll-0.2.0.mpp",
-  "description": "Enable QuietScroll test copy on global TikTok 48.3.3 to build QuietScroll Test with separate app data. Default ID is app.quietscroll.tiktok. Keep the same ID and signing key for updates. This option is off by default. Never uninstall your daily app for a test. APK rebuilds passed, Android runtime testing pending."
+  "version": "0.3.0",
+  "created_at": "2026-12-27T05:56:44Z",
+  "download_url": "https://raw.githubusercontent.com/RealJabran/quietscroll-patches/0d9e89ce301dbf7dce1d57fdac83c292974c493e/v0.3.0/QuietScroll-0.3.0.mpp",
+  "description": "Sign-in compatibility for QuietScroll Test, an updated settings home, and searchable feed countries. Repatch the original global 48.3.3 APK with the same package ID and signing key. Select QuietScroll test copy and allow its two sign-in dependencies. No account region change. Sign-in on real devices remains unverified."
 }
